@@ -5,3 +5,4 @@
 - [x] Favicon : copie carrée du logo dans public/ + lien dans index.html
 - [x] Corriger le tooltip Agency qui dépasse du haut de la card
 - [x] Donner les URLs publiques des 2 assets
+- [x] Upload de avatar.png dans les assets + URL publique
