@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "12.2.3 (519615d)"
+    PostgrestVersion: "12.2.3"
   }
   public: {
     Tables: {
@@ -27,6 +27,7 @@ export type Database = {
           level: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           approve_token?: string | null
           approve_token_used_at?: string | null
@@ -66,6 +67,7 @@ export type Database = {
           used_at: string | null
           used_by: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -98,6 +100,7 @@ export type Database = {
           id: string
           label: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id: string
@@ -112,6 +115,8 @@ export type Database = {
       }
       feedbacks: {
         Row: {
+          circles: NonNullable<Json>
+          context: NonNullable<Json>
           created_at: string | null
           email: string | null
           feature_id: string
@@ -121,7 +126,10 @@ export type Database = {
           user_id: string | null
           video_url: string | null
         }
+        ComputedFields: never
         Insert: {
+          circles?: NonNullable<Json>
+          context?: NonNullable<Json>
           created_at?: string | null
           email?: string | null
           feature_id: string
@@ -132,6 +140,8 @@ export type Database = {
           video_url?: string | null
         }
         Update: {
+          circles?: NonNullable<Json>
+          context?: NonNullable<Json>
           created_at?: string | null
           email?: string | null
           feature_id?: string
@@ -160,6 +170,7 @@ export type Database = {
           landing_pag_url: string | null
           name: string | null
         }
+        ComputedFields: never
         Insert: {
           brand_name?: string | null
           created_at?: string
@@ -186,6 +197,7 @@ export type Database = {
           id: number
           name: string | null
         }
+        ComputedFields: never
         Insert: {
           color_rgb?: string | null
           created_at?: string
@@ -231,6 +243,7 @@ export type Database = {
           updated_at: string | null
           weekly_downloads: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           days_since_update?: number | null
@@ -297,6 +310,7 @@ export type Database = {
           package_id: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           comments?: string | null
           created_at?: string | null
@@ -339,21 +353,22 @@ export type Database = {
         Row: {
           created_at: string | null
           id: string
-          settings: Json
+          settings: NonNullable<Json>
           updated_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
-          settings?: Json
+          settings?: NonNullable<Json>
           updated_at?: string | null
           user_id: string
         }
         Update: {
           created_at?: string | null
           id?: string
-          settings?: Json
+          settings?: NonNullable<Json>
           updated_at?: string | null
           user_id?: string
         }
@@ -368,6 +383,7 @@ export type Database = {
           updated_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           customer_id: string
@@ -401,6 +417,7 @@ export type Database = {
           status: Database["public"]["Enums"]["stripe_order_status"]
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           amount_subtotal: number
           amount_total: number
@@ -447,6 +464,7 @@ export type Database = {
           subscription_id: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           cancel_at_period_end?: boolean | null
           created_at?: string | null
@@ -492,6 +510,7 @@ export type Database = {
           source: Database["public"]["Enums"]["user_source"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -526,6 +545,7 @@ export type Database = {
           trial_ends_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           plan: string
@@ -563,6 +583,7 @@ export type Database = {
           user_id: string | null
           vote_count: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           description?: string | null
@@ -599,6 +620,7 @@ export type Database = {
           user_id: string | null
           vote_count: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       phc_votes: {
@@ -607,6 +629,7 @@ export type Database = {
           product_id: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           product_id?: string | null
@@ -627,6 +650,7 @@ export type Database = {
           tag: string | null
           total_pins: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       pinnpm_view_popular_packages: {
@@ -641,6 +665,7 @@ export type Database = {
           tag: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           description?: string | null
@@ -696,6 +721,7 @@ export type Database = {
           user_id: string | null
           weekly_downloads: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       stripe_user_orders: {
@@ -713,6 +739,7 @@ export type Database = {
           payment_intent_id: string | null
           payment_status: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       stripe_user_subscriptions: {
@@ -729,6 +756,7 @@ export type Database = {
             | Database["public"]["Enums"]["stripe_subscription_status"]
             | null
         }
+        ComputedFields: never
         Relationships: []
       }
     }
@@ -814,12 +842,12 @@ export type Tables<
   DefaultSchemaTableNameOrOptions extends
     | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
         DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -843,11 +871,11 @@ export type TablesInsert<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -868,11 +896,11 @@ export type TablesUpdate<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -893,11 +921,11 @@ export type Enums<
   DefaultSchemaEnumNameOrOptions extends
     | keyof DefaultSchema["Enums"]
     | { schema: keyof DatabaseWithoutInternals },
-  EnumName extends DefaultSchemaEnumNameOrOptions extends {
+  EnumName extends (DefaultSchemaEnumNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaEnumNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -910,11 +938,11 @@ export type CompositeTypes<
   PublicCompositeTypeNameOrOptions extends
     | keyof DefaultSchema["CompositeTypes"]
     | { schema: keyof DatabaseWithoutInternals },
-  CompositeTypeName extends PublicCompositeTypeNameOrOptions extends {
+  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
-    : never = never,
+    : never) = never,
 > = PublicCompositeTypeNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
