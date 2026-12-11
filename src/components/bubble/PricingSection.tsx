@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Check, ArrowRight, ChevronDown, ChevronUp, Sparkles, FlaskConical } from "lucide-react";
+import { Check, ArrowRight, ChevronDown, ChevronUp, Sparkles, FlaskConical, HelpCircle } from "lucide-react";
 import { subscribeToNewsletter } from "@/lib/newsletter";
 
 const PADDLE_TOKEN = "live_ff2b7db556e904af9910b776705";
@@ -60,6 +60,24 @@ const SoonBadge = ({ label = "soon" }: { label?: string }) => (
   <span className="inline-flex items-center gap-1 text-xs font-bold px-2 py-0.5 rounded-full bg-gradient-to-r from-indigo-500 to-purple-500 text-white shadow-sm shadow-purple-500/40 animate-pulse rotate-[-2deg]">
     <Sparkles className="w-3 h-3" />
     {label}
+  </span>
+);
+
+const FeatureHint = ({ text }: { text: string }) => (
+  <span className="relative inline-flex flex-shrink-0">
+    <button
+      type="button"
+      aria-label={text}
+      className="flex items-center justify-center w-4 h-4 rounded-full border border-border text-muted-foreground/70 transition-colors hover:border-nocodext/50 hover:text-nocodext"
+    >
+      <HelpCircle className="w-3 h-3" />
+    </button>
+    <span
+      role="tooltip"
+      className="pointer-events-none absolute top-full left-0 z-20 mt-1.5 w-60 max-w-[70vw] rounded-lg border border-border bg-card p-2.5 text-xs font-normal leading-relaxed text-muted-foreground opacity-0 shadow-lg transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100"
+    >
+      {text}
+    </span>
   </span>
 );
 
@@ -250,11 +268,11 @@ const PricingSection = () => {
 
             <ul className="space-y-5 flex-1">
               {visibleFeatures.map((f) => (
-                <li key={f.title} className="flex gap-3">
+                <li key={f.title} className="group relative flex gap-3">
                   <Check className="w-5 h-5 flex-shrink-0 text-nocodext mt-0.5" />
-                  <div>
-                    <div className="font-medium text-sm text-foreground leading-snug">{f.title}</div>
-                    <div className="text-muted-foreground text-xs">{f.desc}</div>
+                  <div className="flex min-w-0 items-center gap-1.5">
+                    <span className="font-medium text-sm text-foreground leading-snug">{f.title}</span>
+                    <FeatureHint text={f.desc} />
                   </div>
                 </li>
               ))}
